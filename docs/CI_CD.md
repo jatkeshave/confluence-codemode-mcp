@@ -28,7 +28,7 @@ flowchart TD
 
     GH --> CIC["ci.yml: changes"]
     CIC --> HYG["hygiene (secrets, STE100, actionlint, zizmor)"]
-    CIC --> QUAL["quality (lint, typecheck, coverage, build, skill, pack, mcp, wrangler dry-run)"]
+    CIC --> QUAL["quality (lint, typecheck, coverage, build, pack, mcp, wrangler dry-run)"]
     CIC --> DOCK["docker-build (build, smoke, Trivy scan)"]
     QUAL --> XPLAT["packed-cli-smoke (ubuntu-latest / Node 24)"]
     HYG --> CIGATE["ci-gate (required check)"]
@@ -158,7 +158,6 @@ Every workflow sets top-level `permissions: {}`. Jobs grant only the permissions
 | TypeScript (`pnpm run typecheck`)                        | `pre-commit`                 | `quality`                     | —                           | Node 24 leg                     | Yes                        |
 | Vitest (`pnpm test` / `test:coverage`)                   | `pre-push` (`test`)          | `quality` (`test:coverage`)   | —                           | Node 24 leg (`test`)            | Yes (`test`)               |
 | Vite 8 build (`pnpm run build`)                          | —                            | `quality`                     | —                           | Node 22 & 24                    | Yes                        |
-| Skill bundle diff (`build:skill`)                        | —                            | `quality`                     | —                           | Node 24 leg                     | —                          |
 | Tarball check + `.npmrc` exclusion (`test:pack`)         | —                            | `quality`, `packed-cli-smoke` | —                           | Node 22 & 24                    | —                          |
 | MCP `server.json` validation (`validate:mcp`)            | —                            | `quality`                     | —                           | Node 24 leg                     | —                          |
 | Worker bundle check (`wrangler deploy --dry-run`)        | —                            | `quality`                     | —                           | Node 24 leg                     | —                          |

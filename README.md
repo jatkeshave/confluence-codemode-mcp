@@ -260,36 +260,19 @@ claude mcp add confluence \
 
 ---
 
-## Companion Agent Skill (`confluence-codemode-content`)
+## Companion Agent Skill (`atlassian-adf`)
 
 Confluence Cloud OpenAPI 3.0 leaves page body payloads (`storage` XHTML and `atlas_doc_format` ADF v1) untyped inside `body.value`. Embedding verbose XHTML macro and ADF rules directly inside MCP tool definitions would bloat upfront context.
 
-[`confluence-codemode-content`](./skills/confluence-codemode-content/SKILL.md) uses **progressive disclosure**: agents load `storage` XHTML rules, ADF v1 traps, Confluence-only `stage-0` node guidance (`layoutSection`, `bodiedExtension`, `syncBlock`), and CQL search tips only when authoring or querying Confluence content.
-
-### Install the Skill
+Use the shared public [`atlassian-adf`](https://github.com/jatkeshave/skills/tree/main/skills/atlassian-adf) skill for **progressive, on-demand disclosure**: it covers both Jira `full.json` and Confluence `stage-0.json` ADF v1 schemas, Forge/Connect macro extension envelopes (`bodiedExtension`, `multiBodiedExtension`, `extension`, `inlineExtension`), `layoutSection` / `syncBlock` rules, and stringified `atlas_doc_format` payloads inside `body.value`.
 
 ```bash
-# Project-scoped install
-npx skills add jatkeshave/confluence-codemode-mcp
-pnx skills add jatkeshave/confluence-codemode-mcp
-
-# Target only confluence-codemode-content or install globally (-g)
-npx skills add jatkeshave/confluence-codemode-mcp@confluence-codemode-content
-npx skills add jatkeshave/confluence-codemode-mcp@confluence-codemode-content -g
-pnx skills add jatkeshave/confluence-codemode-mcp@confluence-codemode-content -g
+# Install the shared skill with npx or pnx
+npx skills add jatkeshave/skills@atlassian-adf
+pnx skills add jatkeshave/skills@atlassian-adf
 ```
 
-### Standalone Content Validator (`content-cli.mjs`)
-
-The skill bundles a zero-dependency Vite 8 CLI (`node <skill-dir>/scripts/content-cli.mjs`) to validate both ADF v1 JSON (with optional Jira Cloud REST v3 compatibility warnings for `stage-0` nodes) and `storage` XHTML:
-
-```bash
-node <skill-dir>/scripts/content-cli.mjs validate-adf payload.json --json
-node <skill-dir>/scripts/content-cli.mjs validate-adf payload.json --check-jira-compat
-node <skill-dir>/scripts/content-cli.mjs validate-storage page.html --json
-```
-
-See the [Content Formats and Skill](https://github.com/jatkeshave/confluence-codemode-mcp/wiki/Content-Formats-and-Skill) wiki page for details.
+For `storage` XHTML pages, always close non-void tags, escape `&` as `&amp;` (or wrap code inside `<![CDATA[...]]>`), include `ac:name` on `<ac:structured-macro>` and `<ac:parameter>`, and increment `version.number` on `PUT`.
 
 ---
 
@@ -317,7 +300,6 @@ pnpm run lint          # Biome check
 pnpm run typecheck     # Strict TypeScript (tsc --noEmit)
 pnpm test              # Vitest unit + MCP InMemoryTransport integration suite
 pnpm run build         # Vite 8 Rolldown multi-entry build + dts + specs copy
-pnpm run build:skill   # Vite 8 Rolldown build for standalone skill content-cli.mjs
 pnpm run sync:spec     # Download and compact official Confluence Cloud v2 & v1 specs
 pnpm run test:pack     # Pack .tgz, assert no .env inside, smoke-test npx & pnx
 pnpm run validate:mcp  # Validate server.json against Official MCP Registry
@@ -328,6 +310,19 @@ pnpm run check:secrets # Verify zero tracked secret files
 ### Releasing & Publishing
 
 Releases are automated by [`.github/workflows/release.yml`](./.github/workflows/release.yml) using Release Please, a Linux pre-publish smoke gate (`ubuntu-latest` on Node 22 and Node 24), and keyless OIDC publishing inside the `release` environment. See [`docs/CI_CD.md`](./docs/CI_CD.md) for pipeline diagrams, local `act` testing, `workflow_dispatch` re-publishing, and the manual `pnpm run release` fallback.
+
+---
+
+## Distribution & Publishing Channels
+
+| Channel                   | Identifier / Config                                                             | Status / How Used                                                            |
+| ------------------------- | ------------------------------------------------------------------------------- | ---------------------------------------------------------------------------- |
+| **npm (`npx` / `pnx`)**   | `@jatkeshave/confluence-codemode-mcp` ([`package.json`](./package.json))        | Automated via `release.yml` OIDC Trusted Publishing (`--provenance`)         |
+| **Official MCP Registry** | `io.github.jatkeshave/confluence-codemode-mcp` ([`server.json`](./server.json)) | Automated via `release.yml` GitHub OIDC (`mcp-registry.ts`)                  |
+| **Smithery**              | [`smithery.yaml`](./smithery.yaml)                                              | Hosted/local `npx` `stdio` config schema for Smithery discovery              |
+| **Glama**                 | [`glama.json`](./glama.json)                                                    | Repository ownership metadata for Glama MCP directory                        |
+| **Docker**                | [`Dockerfile`](./Dockerfile)                                                    | Digest-pinned multi-stage `node:22-slim` image built and Trivy-scanned in CI |
+| **Cloudflare Workers**    | [`wrangler.jsonc`](./wrangler.jsonc) / `src/worker.ts`                          | Remote Streamable HTTP (`/mcp`) with `DynamicWorkerExecutor`                 |
 
 ---
 
@@ -371,13 +366,13 @@ See the [Cloudflare Workers Deployment wiki page](https://github.com/jatkeshave/
 Full guides live in [`wiki/`](./wiki) and mirror automatically to the [GitHub Wiki](https://github.com/jatkeshave/confluence-codemode-mcp/wiki):
 
 - [Architecture and Code Mode](https://github.com/jatkeshave/confluence-codemode-mcp/wiki/Architecture-and-Code-Mode)
-- [Content Formats and Skill](https://github.com/jatkeshave/confluence-codemode-mcp/wiki/Content-Formats-and-Skill)
 - [Authentication Guide](https://github.com/jatkeshave/confluence-codemode-mcp/wiki/Authentication-Guide)
 - [Client Setup Guides](https://github.com/jatkeshave/confluence-codemode-mcp/wiki/Client-Setup-Guides)
 - [Cloudflare Workers Deployment](https://github.com/jatkeshave/confluence-codemode-mcp/wiki/Cloudflare-Workers-Deployment)
 - [Code Mode Recipes](https://github.com/jatkeshave/confluence-codemode-mcp/wiki/Code-Mode-Recipes)
 - [Security and Sandboxing](https://github.com/jatkeshave/confluence-codemode-mcp/wiki/Security-and-Sandboxing)
 - [Contributing and Releasing](https://github.com/jatkeshave/confluence-codemode-mcp/wiki/Contributing-and-Releasing)
+- [Shared `atlassian-adf` Skill](https://github.com/jatkeshave/skills/tree/main/skills/atlassian-adf)
 
 ## Disclaimer & Trademarks
 

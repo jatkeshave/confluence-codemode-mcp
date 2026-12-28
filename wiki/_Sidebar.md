@@ -2,7 +2,6 @@
 
 - [Home](Home)
 - [Architecture and Code Mode](Architecture-and-Code-Mode)
-- [Content Formats and Skill](Content-Formats-and-Skill)
 - [Authentication Guide](Authentication-Guide)
 - [Client Setup Guides](Client-Setup-Guides)
 - [Cloudflare Workers Deployment](Cloudflare-Workers-Deployment)

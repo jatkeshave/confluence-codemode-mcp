@@ -31,7 +31,7 @@ Instead of registering 390 individual JSON tool schemas into the system prompt, 
 
 ### Progressive Companion Skill for Untyped Body Fields
 
-Confluence Cloud OpenAPI 3.0 leaves page and comment bodies untyped inside `body.value`. The companion skill [`confluence-codemode-content`](Content-Formats-and-Skill) (`skills/confluence-codemode-content/SKILL.md`) provides on-demand rules for `storage` XHTML, `atlas_doc_format` (ADF v1 including Confluence `stage-0` nodes), and CQL queries alongside a zero-dependency validator CLI (`node <skill-dir>/scripts/content-cli.mjs`).
+Confluence Cloud OpenAPI 3.0 leaves page and comment bodies untyped inside `body.value`. Rather than embedding verbose ADF JSON Schema definitions inside MCP tool prompts, use the shared public [`atlassian-adf`](https://github.com/jatkeshave/skills/tree/main/skills/atlassian-adf) skill on demand. It covers both Jira `full.json` and Confluence `stage-0.json` ADF v1 schemas, Forge/Connect macro extension envelopes, and stringified `atlas_doc_format` payloads.
 
 ## Multi-Spec OAS3 Compaction & Namespacing
 
@@ -52,6 +52,5 @@ It also strips `x-atlassian-*`, `x-experimental`, and `webhooks` metadata and tr
 ## Build & Workspace Stack
 
 - **Bundler**: **Vite 8** (`build.lib` + `build.rolldownOptions` + `vite-plugin-dts`) emitting `dist/index.js`, `dist/cli.js`, `dist/sandbox-runner.js`, `.d.ts` declarations, and `dist/specs/*.json`.
-- **Skill CLI Bundle**: **Vite 8** (`vite.skill.config.ts`) compiling `scripts/content/content-cli.ts` into `skills/confluence-codemode-content/scripts/content-cli.mjs` with zero external runtime dependencies.
 - **Package Manager**: **`pnpm` v12** configured in `pnpm-workspace.yaml` using camelCase keys and `catalog:` version pinning.
 - **Runtime Dependencies**: `@cfworker/json-schema`, `@cloudflare/codemode`, `@modelcontextprotocol/sdk`, and `zod` — zero native C++ addons or postinstall build scripts, so `npx` and `pnx` execute cleanly without prompts.

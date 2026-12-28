@@ -54,7 +54,6 @@
   ],
   "scripts": {
     "build": "vite build",
-    "build:skill": "vite build --config vite.skill.config.ts",
     "dev": "tsx src/cli.ts",
     "doctor": "tsx src/cli.ts --doctor",
     "lint": "biome check .",

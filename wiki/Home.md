@@ -22,13 +22,13 @@ Traditional Confluence MCP servers either wrap a small subset of endpoints or re
 ## Quick Links
 
 - [Architecture and Code Mode](Architecture-and-Code-Mode) — Two-tool Code Mode loop, Vite 8 + `pnpm` v12 workspace stack, and OAS3 spec namespacing
-- [Content Formats and Skill](Content-Formats-and-Skill) — Companion `confluence-codemode-content` skill, `storage` XHTML, ADF v1 `stage-0` nodes, CQL tips, and `content-cli.mjs`
 - [Authentication Guide](Authentication-Guide) — Basic Auth, OAuth 2.0 (3LO), Bearer PAT, `/wiki` normalization, `.env` safety, and `--doctor`
 - [Client Setup Guides](Client-Setup-Guides) — `npx` and `pnx` configs for Claude Desktop, Claude Code, Cursor, VS Code, Windsurf, and Antigravity
 - [Cloudflare Workers Deployment](Cloudflare-Workers-Deployment) — `DynamicWorkerExecutor`, `wrangler.jsonc`, `.dev.vars`, and remote `/mcp` Streamable HTTP
 - [Code Mode Recipes](Code-Mode-Recipes) — Practical `search` and `execute` snippets for CQL (`GET /wiki/rest/api/search`), cursor pagination, `storage`, ADF v1, and async conversion
 - [Security and Sandboxing](Security-and-Sandboxing) — Node 22+ `--permission` isolation, SSRF origin lock, and `--read-only` allowlist
 - [Contributing and Releasing](Contributing-and-Releasing) — Local dev workflow, quality gate, Release Please, and keyless OIDC CI/CD ([`docs/CI_CD.md`](https://github.com/jatkeshave/confluence-codemode-mcp/blob/main/docs/CI_CD.md))
+- [Shared `atlassian-adf` Skill](https://github.com/jatkeshave/skills/tree/main/skills/atlassian-adf) — Jira `full.json` and Confluence `stage-0.json` ADF v1 schemas, Forge/Connect macro extension envelopes, and stringified `atlas_doc_format`
 
 ## Disclaimer & Trademarks
 
