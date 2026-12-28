@@ -2,7 +2,7 @@
 
 FROM ghcr.io/pnpm/pnpm:12@sha256:e995993dd0438c025b50b4aa23206755956c391793a3ee3ad84afe34e843a881 AS pnpm
 
-FROM node:22-slim@sha256:c88745c2d38bc82ba20d2bdfdb18423b1d2b8968dbcfc6dbae140044ed14b31e AS base
+FROM node:26-slim@sha256:a74d637856659a6f5bb7e8e815a0c9c0be1901711ae0d0279c1e8a53e8d0c27e AS base
 ENV PNPM_HOME=/pnpm
 ENV PATH="$PNPM_HOME/bin:$PATH"
 COPY --from=pnpm /opt/pnpm /opt/pnpm
@@ -24,7 +24,7 @@ FROM base AS prod-deps
 COPY package.json pnpm-workspace.yaml pnpm-lock.yaml ./
 RUN pnpm install --prod --frozen-lockfile --ignore-scripts
 
-FROM node:22-slim@sha256:c88745c2d38bc82ba20d2bdfdb18423b1d2b8968dbcfc6dbae140044ed14b31e AS runtime
+FROM node:26-slim@sha256:a74d637856659a6f5bb7e8e815a0c9c0be1901711ae0d0279c1e8a53e8d0c27e AS runtime
 LABEL org.opencontainers.image.title="confluence-codemode-mcp" \
       org.opencontainers.image.description="Unofficial Confluence Cloud OpenAPI 3.0 (REST v2 & v1) MCP server powered by Cloudflare Code Mode" \
       org.opencontainers.image.source="https://github.com/jatkeshave/confluence-codemode-mcp" \
