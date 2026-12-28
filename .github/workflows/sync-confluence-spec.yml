@@ -1,0 +1,63 @@
+name: Sync Confluence Cloud OAS3 Specs
+
+on:
+  schedule:
+    - cron: "0 8 * * 1"
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: sync-confluence-spec
+  cancel-in-progress: true
+
+jobs:
+  sync-spec:
+    name: Refresh Confluence REST v2 & v1 Specs
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Setup pnpm and Node.js
+        uses: ./.github/actions/setup-pnpm-node
+        with:
+          node-version: "22"
+          cache: "true"
+          install: "true"
+
+      - name: Download and compact official Atlassian OAS3 specs
+        run: pnpm run sync:spec
+
+      - name: Verify lint, typecheck, tests, and build
+        run: pnpm run lint && pnpm run typecheck && pnpm test && pnpm run build
+
+      - name: Mint GitHub App token
+        id: app-token
+        uses: actions/create-github-app-token@acaece7d8da19e4b5d04e168913c70a76932682e # v3.5.0
+        with:
+          client-id: ${{ vars.RELEASE_BOT_CLIENT_ID }}
+          private-key: ${{ secrets.RELEASE_BOT_PRIVATE_KEY }}
+          permission-contents: write
+          permission-pull-requests: write
+
+      - name: Create Pull Request if specs changed
+        uses: peter-evans/create-pull-request@197560e40247a4a511e4a792e6dbcfbcabd37b03 # v8.1.4
+        with:
+          token: ${{ steps.app-token.outputs.token }}
+          commit-message: "chore(spec): sync Confluence Cloud OAS3 specifications"
+          title: "chore(spec): sync Confluence Cloud OAS3 specifications"
+          body: |
+            Automated weekly refresh of compacted Confluence Cloud OpenAPI 3.0 specifications (`specs/confluence-v2.min.json`, `specs/confluence-v1.min.json`, and `specs/manifest.json`).
+
+            All lint, typecheck, test, and Vite 8 build checks passed after compaction.
+          branch: chore/sync-confluence-specs
+          delete-branch: true
+          labels: |
+            dependencies
+            openapi

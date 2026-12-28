@@ -1,0 +1,36 @@
+{
+  "updatedAt": "2026-12-28T19:18:37.393Z",
+  "totalEndpoints": 390,
+  "totalPaths": 256,
+  "totalSchemas": 401,
+  "specs": {
+    "v2": {
+      "id": "v2",
+      "file": "confluence-v2.min.json",
+      "sourceUrl": "https://dac-static.atlassian.com/cloud/confluence/openapi-v2.v3.json",
+      "schemaPrefix": "",
+      "tagPrefix": "[v2]",
+      "openapi": "3.0.3",
+      "version": "2.0.0",
+      "paths": 167,
+      "endpoints": 260,
+      "schemas": 231,
+      "bytes": 675447,
+      "sha256": "9bff3ee8050f7fd0f5fe49949f1e5971897348832850bb9af87bc7f30428f081"
+    },
+    "v1": {
+      "id": "v1",
+      "file": "confluence-v1.min.json",
+      "sourceUrl": "https://dac-static.atlassian.com/cloud/confluence/swagger.v3.json",
+      "schemaPrefix": "V1_",
+      "tagPrefix": "[v1]",
+      "openapi": "3.0.1",
+      "version": "1.0.0",
+      "paths": 89,
+      "endpoints": 130,
+      "schemas": 170,
+      "bytes": 338892,
+      "sha256": "a75239768bc09d5cbaa371efbe5fd78c14b6f8c8dff1cc186d06ea3718141e82"
+    }
+  }
+}

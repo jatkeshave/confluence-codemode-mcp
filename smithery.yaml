@@ -1,0 +1,57 @@
+# Smithery configuration file: https://smithery.ai/docs/build/project-config
+startCommand:
+  type: stdio
+  configSchema:
+    type: object
+    properties:
+      confluenceBaseUrl:
+        type: string
+        title: Confluence Base URL
+        description: Confluence Cloud site URL (e.g., https://your-domain.atlassian.net).
+      confluenceEmail:
+        type: string
+        title: Confluence Email
+        description: Atlassian account email address for Basic authentication.
+      confluenceApiToken:
+        type: string
+        title: Confluence API Token
+        description: Atlassian API token for Basic authentication.
+      confluenceCloudId:
+        type: string
+        title: Atlassian Cloud ID
+        description: Atlassian Cloud ID for OAuth 2.0 (3LO) authentication.
+      confluenceAccessToken:
+        type: string
+        title: OAuth Access Token
+        description: OAuth 2.0 (3LO) Bearer access token.
+      confluencePat:
+        type: string
+        title: Confluence Personal Access Token
+        description: Bearer Personal Access Token (PAT) for Confluence authentication.
+      confluenceSpecs:
+        type: string
+        title: Confluence Specs
+        default: v2,v1
+        description: Comma-separated Confluence OpenAPI specs to expose (v2, v1).
+      confluenceReadOnly:
+        type: boolean
+        title: Read-Only Mode
+        default: false
+        description: Block mutating Confluence requests while allowing safe read-only endpoints.
+  commandFunction: |-
+    (config) => {
+      const env = {};
+      if (config.confluenceBaseUrl) env.CONFLUENCE_BASE_URL = config.confluenceBaseUrl;
+      if (config.confluenceEmail) env.CONFLUENCE_EMAIL = config.confluenceEmail;
+      if (config.confluenceApiToken) env.CONFLUENCE_API_TOKEN = config.confluenceApiToken;
+      if (config.confluenceCloudId) env.CONFLUENCE_CLOUD_ID = config.confluenceCloudId;
+      if (config.confluenceAccessToken) env.CONFLUENCE_ACCESS_TOKEN = config.confluenceAccessToken;
+      if (config.confluencePat) env.CONFLUENCE_PAT = config.confluencePat;
+      if (config.confluenceSpecs) env.CONFLUENCE_SPECS = config.confluenceSpecs;
+      if (config.confluenceReadOnly !== undefined) env.CONFLUENCE_READ_ONLY = String(config.confluenceReadOnly);
+      return {
+        command: "npx",
+        args: ["-y", "@jatkeshave/confluence-codemode-mcp"],
+        env,
+      };
+    }

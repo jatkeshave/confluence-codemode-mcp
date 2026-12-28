@@ -1,0 +1,81 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.jatkeshave/confluence-codemode-mcp",
+  "title": "Confluence Code Mode MCP",
+  "description": "Unofficial Confluence Cloud OAS3 (REST v2 & v1) MCP server powered by Cloudflare Code Mode.",
+  "version": "0.1.0",
+  "websiteUrl": "https://github.com/jatkeshave/confluence-codemode-mcp",
+  "repository": {
+    "url": "https://github.com/jatkeshave/confluence-codemode-mcp",
+    "source": "github"
+  },
+  "packages": [
+    {
+      "registryType": "npm",
+      "registryBaseUrl": "https://registry.npmjs.org",
+      "identifier": "@jatkeshave/confluence-codemode-mcp",
+      "version": "0.1.0",
+      "runtimeHint": "npx",
+      "transport": {
+        "type": "stdio"
+      },
+      "environmentVariables": [
+        {
+          "name": "CONFLUENCE_BASE_URL",
+          "description": "Confluence Cloud site URL (e.g., https://your-domain.atlassian.net). Required for Basic or PAT auth.",
+          "isRequired": false,
+          "format": "string",
+          "placeholder": "https://your-domain.atlassian.net"
+        },
+        {
+          "name": "CONFLUENCE_EMAIL",
+          "description": "Atlassian account email address for Basic authentication.",
+          "isRequired": false,
+          "format": "string",
+          "placeholder": "you@example.com"
+        },
+        {
+          "name": "CONFLUENCE_API_TOKEN",
+          "description": "Atlassian API token for Basic authentication.",
+          "isRequired": false,
+          "isSecret": true,
+          "format": "string"
+        },
+        {
+          "name": "CONFLUENCE_CLOUD_ID",
+          "description": "Atlassian Cloud ID for OAuth 2.0 (3LO) authentication.",
+          "isRequired": false,
+          "format": "string"
+        },
+        {
+          "name": "CONFLUENCE_ACCESS_TOKEN",
+          "description": "OAuth 2.0 (3LO) Bearer access token.",
+          "isRequired": false,
+          "isSecret": true,
+          "format": "string"
+        },
+        {
+          "name": "CONFLUENCE_PAT",
+          "description": "Bearer Personal Access Token (PAT) for Confluence authentication.",
+          "isRequired": false,
+          "isSecret": true,
+          "format": "string"
+        },
+        {
+          "name": "CONFLUENCE_SPECS",
+          "description": "Comma-separated Confluence OpenAPI specs to expose: v2, v1.",
+          "isRequired": false,
+          "default": "v2,v1",
+          "format": "string"
+        },
+        {
+          "name": "CONFLUENCE_READ_ONLY",
+          "description": "Block mutating Confluence requests when true while allowing safe read-only endpoints.",
+          "isRequired": false,
+          "default": "false",
+          "format": "boolean"
+        }
+      ]
+    }
+  ]
+}
