@@ -1,3 +1,5 @@
+import { readFileSync } from "node:fs";
+import { resolve } from "node:path";
 import { describe, expect, it, vi } from "vitest";
 import {
   formatHelpText,
@@ -7,6 +9,12 @@ import {
   startHttpMcpServer,
 } from "../../src/cli.js";
 import type { ConfluenceConfig } from "../../src/confluence/config.js";
+
+const PACKAGE_VERSION = (
+  JSON.parse(readFileSync(resolve("package.json"), "utf8")) as {
+    version: string;
+  }
+).version;
 
 describe("parseCliArgs", () => {
   it("returns defaults when no flags are provided", () => {
@@ -72,7 +80,7 @@ describe("formatHelpText & resolvePackageVersion", () => {
   });
 
   it("resolves version from package.json", () => {
-    expect(resolvePackageVersion()).toBe("0.1.0");
+    expect(resolvePackageVersion()).toBe(PACKAGE_VERSION);
   });
 });
 
@@ -95,7 +103,7 @@ describe("runCli", () => {
       stderr: (text) => err.push(text),
     });
     expect(versionCode).toBe(0);
-    expect(out.join("").trim()).toBe("0.1.0");
+    expect(out.join("").trim()).toBe(PACKAGE_VERSION);
     expect(err).toHaveLength(0);
   });
 
