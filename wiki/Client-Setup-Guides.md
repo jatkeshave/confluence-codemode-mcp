@@ -211,21 +211,15 @@ Config file: `~/.gemini/antigravity/mcp_config.json`.
 
 ---
 
-## Recommended Companion Skill (`confluence-codemode-content`)
+## Recommended Companion Skill (`atlassian-adf`)
 
-Pair your MCP client configuration with the progressive [`confluence-codemode-content`](Content-Formats-and-Skill) skill so agents validate Confluence `storage` XHTML, `atlas_doc_format` (ADF v1 including Confluence `stage-0` nodes), and CQL search queries without bloating MCP tool schemas.
+Pair your MCP client configuration with the shared [`atlassian-adf`](https://github.com/jatkeshave/skills/tree/main/skills/atlassian-adf) skill so agents generate valid Confluence `atlas_doc_format` (ADF v1 including `stage-0` nodes, Forge/Connect macro extension envelopes, and stringified `body.value`) and Jira `full.json` documents without bloating MCP tool schemas.
 
 ### Install via `npx` or `pnx`
 
 ```bash
-# Install for the current project
-npx skills add jatkeshave/confluence-codemode-mcp
-pnx skills add jatkeshave/confluence-codemode-mcp
-
-# Target only confluence-codemode-content, or install globally (-g)
-npx skills add jatkeshave/confluence-codemode-mcp@confluence-codemode-content
-npx skills add jatkeshave/confluence-codemode-mcp@confluence-codemode-content -g
-pnx skills add jatkeshave/confluence-codemode-mcp@confluence-codemode-content -g
+npx skills add jatkeshave/skills@atlassian-adf
+pnx skills add jatkeshave/skills@atlassian-adf
 ```
 
 ---

@@ -129,7 +129,7 @@ async () => {
 
 ## 6. Create a Page with `atlas_doc_format` (ADF v1)
 
-Remember that Confluence REST v2 expects `body.value` to be a **JSON string**:
+Remember that Confluence REST v2 expects `body.value` to be a **JSON string**. For Confluence `stage-0` ADF nodes, Forge/Connect macro extension envelopes, and validation rules, see the shared [`atlassian-adf`](https://github.com/jatkeshave/skills/tree/main/skills/atlassian-adf) skill:
 
 ```javascript
 async () => {
