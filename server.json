@@ -3,7 +3,7 @@
   "name": "io.github.jatkeshave/confluence-codemode-mcp",
   "title": "Confluence Code Mode MCP",
   "description": "Unofficial Confluence Cloud OAS3 (REST v2 & v1) MCP server powered by Cloudflare Code Mode.",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "websiteUrl": "https://github.com/jatkeshave/confluence-codemode-mcp",
   "repository": {
     "url": "https://github.com/jatkeshave/confluence-codemode-mcp",
@@ -14,7 +14,7 @@
       "registryType": "npm",
       "registryBaseUrl": "https://registry.npmjs.org",
       "identifier": "@jatkeshave/confluence-codemode-mcp",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "runtimeHint": "npx",
       "transport": {
         "type": "stdio"
